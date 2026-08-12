@@ -17,10 +17,13 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
 
+    "postinstall": "prisma generate",
+
     "prisma:generate": "prisma generate",
     "prisma:pull": "prisma db pull",
     "prisma:seed": "prisma db seed",
     "prisma:studio": "prisma studio",
+
     "prisma:migrate:dev": "prisma migrate dev",
     "prisma:migrate:deploy": "prisma migrate deploy",
     "prisma:migrate:status": "prisma migrate status"
