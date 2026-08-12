@@ -19,7 +19,17 @@ const environmentSchema = z.object({
 
   DATABASE_URL: z
     .string()
-    .min(1),
+    .min(
+      1,
+      'DATABASE_URL é obrigatória.',
+    ),
+
+  DIRECT_URL: z
+    .string()
+    .min(
+      1,
+      'DIRECT_URL é obrigatória.',
+    ),
 
   JWT_SECRET: z
     .string()
@@ -47,10 +57,14 @@ const environmentSchema = z.object({
     .url(),
 
   COOKIE_SECURE: z
-    .enum(['true', 'false'])
+    .enum([
+      'true',
+      'false',
+    ])
     .default('false')
     .transform(
-      (value) => value === 'true',
+      (value) =>
+        value === 'true',
     ),
 
   COOKIE_SAME_SITE: z
@@ -60,6 +74,21 @@ const environmentSchema = z.object({
       'none',
     ])
     .default('lax'),
+
+  ADMIN_NAME: z
+    .string()
+    .min(1)
+    .optional(),
+
+  ADMIN_EMAIL: z
+    .string()
+    .email()
+    .optional(),
+
+  ADMIN_PASSWORD: z
+    .string()
+    .min(8)
+    .optional(),
 });
 
 const parsedEnvironment =

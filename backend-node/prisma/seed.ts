@@ -71,45 +71,79 @@ async function main() {
         },
       });
 
-  if (existingAdmin) {
-    console.log(
-      `Administrador ${adminEmail} já existe. Seed ignorado.`,
-    );
+  if (!existingAdmin) {
+    const passwordHash =
+      await hash(
+        adminPassword,
+        12,
+      );
 
-    return;
+    await prisma.usuarios
+      .create({
+        data: {
+          nome:
+            adminName,
+
+          email:
+            adminEmail,
+
+          senha:
+            passwordHash,
+
+          perfil:
+            'ADMIN',
+
+          ativo:
+            true,
+
+          criado_em:
+            new Date(),
+        },
+      });
+
+    console.log(
+      `Administrador ${adminEmail} criado com sucesso.`,
+    );
+  } else {
+    console.log(
+      `Administrador ${adminEmail} já existe. Seed do ADMIN ignorado.`,
+    );
   }
 
-  const passwordHash =
-    await hash(
-      adminPassword,
-      12,
-    );
+  const specialties = [
+    'Clínica Geral',
+    'Cardiologia',
+    'Dermatologia',
+    'Pediatria',
+    'Ortopedia',
+  ];
 
-  await prisma.usuarios
-    .create({
-      data: {
-        nome:
-          adminName,
+  for (
+    const specialty
+    of specialties
+  ) {
+    await prisma
+      .especialidades
+      .upsert({
+        where: {
+          nome:
+            specialty,
+        },
 
-        email:
-          adminEmail,
+        update: {},
 
-        senha:
-          passwordHash,
+        create: {
+          nome:
+            specialty,
 
-        perfil:
-          'ADMIN',
-
-        ativo:
-          true,
-
-        criado_em:
-          new Date(),
-      },
-    });
+          ativo:
+            true,
+        },
+      });
+  }
 
   console.log(
-    `Administrador ${adminEmail} criado com sucesso.`,
+    'Especialidades iniciais verificadas com sucesso.',
   );
 }
 
