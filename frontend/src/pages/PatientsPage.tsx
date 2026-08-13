@@ -58,6 +58,7 @@ export function PatientsPage() {
 
         <Link
           className="primary-link"
+          data-testid="novo-paciente"
           to="/pacientes/novo"
         >
           Novo paciente
@@ -71,6 +72,7 @@ export function PatientsPage() {
 
             <input
               value={nameFilter}
+              data-testid="paciente-pesquisa-nome"
               onChange={(event) => {
                 setNameFilter(
                   event.target.value,
@@ -87,6 +89,7 @@ export function PatientsPage() {
 
             <select
               value={activeFilter}
+              data-testid="paciente-situacao"
               onChange={(event) => {
                 setActiveFilter(
                   event.target.value,
@@ -95,15 +98,15 @@ export function PatientsPage() {
                 setPage(0);
               }}
             >
-              <option value="">
+              <option value="" data-testid="todos">
                 Todos
               </option>
 
-              <option value="true">
+              <option value="true" data-testid="ativos">
                 Ativos
               </option>
 
-              <option value="false">
+              <option value="false" data-testid="inativos">
                 Inativos
               </option>
             </select>
@@ -164,6 +167,7 @@ export function PatientsPage() {
 
                       <td>
                         <Link
+                          data-testid={`visualisar-${patient.id}`}
                           to={`/pacientes/${patient.id}`}
                         >
                           Visualizar
@@ -187,6 +191,7 @@ export function PatientsPage() {
           <div className="pagination">
             <button
               type="button"
+              data-testid="paciente-anterior"
               disabled={
                 patientsQuery.data.first
               }
@@ -215,6 +220,7 @@ export function PatientsPage() {
 
             <button
               type="button"
+              data-testid="paciente-proximo"
               disabled={
                 patientsQuery.data.last
               }
